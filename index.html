@@ -459,6 +459,13 @@
 ], { duration: 1200, easing: 'ease-out' }).onfinish = function() { conf.remove(); };
 }
 }
+
+function sendWhatsAppReply() {
+    const phone = "917276106591";
+    const msg = encodeURIComponent("Merry Christmas Shubham! 💜 Letter padh kar bohot accha laga... aur haan wine date done! 🍷✨");
+    window.open("https://whatsapp.com" + phone + "&text=" + msg, "_blank");
+}
+
     </script>
 </body>
 </html>
