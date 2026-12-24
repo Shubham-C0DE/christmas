@@ -283,7 +283,8 @@
         <div class="letter-box" id="caring-letter"></div>
         <p style="color: #ffd700; font-weight: 600; font-size: 1.05rem; margin-bottom: 14px;">— Tumhara Shubham 💜</p>
                 <a href="https://wa.me!" target="_blank" style="display: inline-block; text-decoration: none;">
-            <button class="btn btn-gold" style="width: auto; padding: 12px 24px;">Reply to Shubham on WhatsApp 💬</button>
+            <button class="btn btn-gold" onclick="sendWhatsAppReply()" style="width: auto; padding: 12px 24px; margin-top: 10px;">Reply to Shubham on WhatsApp 💬</button>
+
         </a>
 
     </div>
@@ -461,10 +462,12 @@
 }
 
 function sendWhatsAppReply() {
-    const phone = "917276106591";
+    const phone = "+917276106591";
     const msg = encodeURIComponent("Merry Christmas Shubham! 💜 Letter padh kar bohot accha laga... aur haan wine date done! 🍷✨");
-    window.open("https://whatsapp.com" + phone + "&text=" + msg, "_blank");
+    const url = "https://" + "wa.me/" + phone + "?text=" + msg;
+    window.open(url, "_blank");
 }
+
 
     </script>
 </body>
