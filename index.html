@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Manifestation 💜🎄</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #5a189a 0%, #240046 45%, #10002b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+            padding: 60px 12px 35px;
+        }
+        .bg-collage {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px;
+            z-index: 0;
+            opacity: 0.22;
+            filter: blur(2px) saturate(110%);
+            pointer-events: none;
+        }
+        .bg-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 16px;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #e0aaff;
+            user-select: none;
+            z-index: 2;
+            pointer-events: none;
+            text-shadow: 0 0 8px rgba(224, 170, 255, 0.8);
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+        .stage {
+            display: none;
+            position: relative;
+            z-index: 10;
+            margin: auto;
+            background: linear-gradient(145deg, rgba(36, 0, 70, 0.72), rgba(16, 0, 43, 0.82));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(224, 170, 255, 0.35);
+            border-top: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 32px 22px;
+            border-radius: 26px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 60px rgba(10, 0, 25, 0.85), inset 0 0 20px rgba(199, 125, 255, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        .stage.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 15px rgba(255, 215, 0, 0.35);
+        }
+        p { font-size: 0.96rem; margin-bottom: 16px; color: #f3d5ff; line-height: 1.55; }
+
+
+
+
+                .btn {
+            background: linear-gradient(135deg, #9d4edd, #6a00f4);
+            color: white;
+            border: 1px solid rgba(224, 170, 255, 0.35);
+            padding: 13px 22px;
+            margin: 6px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(157, 78, 221, 0.45);
+            width: 88%;
+        }
+        .btn:hover { transform: scale(1.03); box-shadow: 0 8px 25px rgba(224, 170, 255, 0.6); }
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #f4a261);
+            color: #10002b;
+            border: none;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+        .tree-area {
+            position: relative;
+            font-size: 8rem;
+            line-height: 1;
+            margin: 10px auto 20px;
+            width: 160px;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.25));
+        }
+        .ornament {
+            position: absolute;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: pop 0.3s ease;
+        }
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        .scratch-container {
+            position: relative;
+            width: 295px;
+            height: 180px;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 215, 0, 0.45);
+        }
+        .secret-text {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #4a0e78, #240046);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            font-weight: 600;
+        }
+        canvas { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 12px 0 18px;
+        }
+        .polaroid {
+            background: #fff;
+            padding: 7px 7px 20px 7px;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            width: 140px;
+            transition: transform 0.3s ease;
+        }
+        .polaroid:first-child { transform: rotate(-4deg); }
+        .polaroid:last-child { transform: rotate(4deg); }
+        .polaroid:hover { transform: scale(1.08) rotate(0deg); z-index: 5; }
+        .polaroid img {
+            width: 100%;
+            height: 135px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 3px;
+            display: block;
+            background: #240046;
+        }
+        .polaroid span {
+            display: block;
+            color: #240046;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .letter-box {
+            background: rgba(16, 0, 43, 0.6);
+            border: 1px solid rgba(224, 170, 255, 0.28);
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .letter-box p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #f8e8ff;
+            margin-bottom: 12px;
+        }
+        .letter-box p:last-child { margin-bottom: 0; }
+        .music-badge {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            background: rgba(157, 78, 221, 0.5);
+            border: 1px solid rgba(224, 170, 255, 0.4);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            z-index: 50;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        @media (max-width: 380px) {
+            .scratch-container, canvas { width: 255px; height: 165px; }
+            .polaroid { width: 120px; }
+            .polaroid img { height: 115px; }
+            h2 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+
+
+
+
+<body>
+
+    <div class="bg-collage">
+        <img src="photo1.jpg" alt="" onerror="this.style.display='none'">
+        <img src="photo2.jpg" alt="" onerror="this.style.display='none'">
+        <img src="photo3.jpg" alt="" onerror="this.style.display='none'">
+        <img src="photo4.jpg" alt="" onerror="this.style.display='none'">
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-badge" onclick="toggleMusic()">🎵 Music: <span id="music-status">Off</span></div>
+
+    <div class="stage active" id="stage-1">
+        <h2>Universe Security Check! 💜</h2>
+        <p id="quiz-q">Q1: Shubham ne universe se ek wish maangi thi... Kya tum wahi "Manifestation" ho? 👀</p>
+        <div id="quiz-options">
+            <button class="btn" onclick="handleQuiz(1, 'yes')">Haan, 100% asli wali! 😌</button>
+            <button class="btn" onclick="handleQuiz(1, 'no')">Shayad galti se aa gayi 🙈</button>
+        </div>
+        <p id="quiz-reply" style="color: #ffd700; font-size: 0.9rem; margin-top: 12px; min-height: 24px;"></p>
+    </div>
+
+    <div class="stage" id="stage-2">
+        <h2>Decorate Our Tree! 🎄</h2>
+        <p>Tree par <strong>5 baar tap</strong> karke thodi chamak lagao (bilkul apni tarah ✨):</p>
+        <div class="tree-area" id="tree" onclick="decorateTree(event)">🎄</div>
+        <p id="tap-count">Ornaments added: 0 / 5</p>
+        <button class="btn btn-gold" id="tree-next-btn" style="display:none;" onclick="goToStage(3)">Aage Dekho ➡️</button>
+    </div>
+
+    <div class="stage" id="stage-3">
+        <h2>Scratch & Win! 🍷</h2>
+        <p>Finger ya mouse se card scratch karo, ek khaas sawaal chhupa hai:</p>
+        <div class="scratch-container">
+            <div class="secret-text">
+                <span style="font-size: 0.85rem; color: #e0aaff;">Dekho baat aisi hai...</span>
+                <span style="font-size: 1rem; color: #ffd700; margin-top:6px;">Main chai ya coffee toh nahi peeta, par kya chalogi mere saath ek <strong>Wine Date</strong> pe? 🍷😉</span>
+            </div>
+            <canvas id="scratch-pad" width="295" height="180"></canvas>
+        </div>
+        <div style="position: relative; height: 115px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <button class="btn btn-gold" onclick="goToStage(4)">Haan Chalo! (Read Letter) 💌</button>
+            <button class="btn" id="no-btn" onmouseover="dodgeButton()" ontouchstart="dodgeButton()" style="background: rgba(255,255,255,0.15); width: 65%; font-size: 0.85rem; padding: 8px 16px;">Nahi jaana 🙈</button>
+        </div>
+    </div>
+
+    <div class="stage" id="stage-4">
+        <h2>Merry Christmas, My Manifestation! 💜🎄</h2>
+        <div class="photo-gallery">
+            <div class="polaroid">
+                <img src="photo1.jpg" alt="Memory 1" onerror="this.src='https://placehold.co'">
+                <span>My Fav View ✨</span>
+            </div>
+            <div class="polaroid">
+                <img src="photo2.jpg" alt="Memory 2" onerror="this.src='https://placehold.co'">
+                <span>That Smile 💜</span>
+            </div>
+        </div>
+        <div class="letter-box" id="caring-letter"></div>
+        <p style="color: #ffd700; font-weight: 600; font-size: 1.05rem; margin-bottom: 14px;">— Tumhara Shubham 💜</p>
+                <a href="https://wa.me!" target="_blank" style="display: inline-block; text-decoration: none;">
+            <button class="btn btn-gold" style="width: auto; padding: 12px 24px;">Reply to Shubham on WhatsApp 💬</button>
+        </a>
+
+    </div>
+
+
+
+
+        <script>
+        const letterParagraphs = [
+            "Main shayad har waqt bol kar jata nahi paata, par sach toh ye hai ki main tumhari bohot care karta hoon. Jab bhi tum saath hoti ho, ek alag sa sukoon aur positive vibe rehti hai—tumhari presence hi mere din ko better bana deti hai. Aur haan, waise toh har look me tum bohot pyari aur gorgeous lagti ho, par jab tum muskurati ho toh sab kuch aur bhi khoobsurat lagne lagta hai. ✨",
+            "Mujhe aaj bhi yaad hai jab tum pehli baar mere suggestion me aayi thi—mujhe har haal me tumse friendship karni thi! Maine try bhi kiya tha, lekin tumne mere maze le liye the 🤣 aur main shy aur introvert hone ke chakkar me sharma gaya tha. Phir maine tumhe universe se maanga... aur dekho aaj tum meri life ka itna important hissa ho.",
+            "Maana hum dono kaafi alag hain, soch bhi opposite hai aur nok-jhok bhi hoti rehti hai. Main thoda gusse ka tezz hoon aur kabhi-kabhi gusse me kuch galat bol jaata hoon, isliye dil se thank you mujhe hamesha forgive karne ke liye. Thodi si jealousy toh hoti hai jab koi aur tumhe text karta hai (ab itni achhi insaan ko kaun khona chahega 😉), par main hamesha tumhari space aur choices ki respect karta hoon. Tum hamesha meri life ki sabse special person rahogi—70 ki bhi ho jaogi tab bhi date ke liye approach karta rahunga! 😂😁",
+            "Dekho Shrabani, main straight-forward insaan hoon, mujhe ghuma-fira kar baat karna nahi aata. Mere dil me tumhare liye bohot saare soft corners hain, isliye mujhe bilkul pasand nahi ki tum pareshan raho, ro ya sar dard le kar baithi raho. Chahe hum long-distance friends hi kyun na hon, trust me tum mere saath 200% safe aur secured ho. Tum, tumhari baatein aur tumhari photos sirf mere tak hi rehti hain—haan, main unhe hazaron baar dekhta hoon aur paglon jaise baatein bhi karta hoon hahaha, par kisi aur ko dikhana ya tumhe lekar koi faltu baat sune, ye mere nature me nahi hai.",
+            "Isliye jab bhi tum emotionally alone feel karo ya support ki zaroorat pade, toh bina soche haq se call ya message karna. Main koi gyan nahi dunga aur na hi tumhara dimag kharab karunga—bas tumhe sununga aur poochunga ki main kaise help kar sakta hoon. Aur haan, is sab ke liye tumhe kabhi kisi pressure me aane ki zaroorat nahi hai—tum jis pace par comfortable ho, main hamesha waise hi tumhare saath khada hoon. You're the forever one for me ❣️",
+            "Waise tumhe purple colour me dekhna mujhe bohot pasand hai, aur haan—mall me dekha tha tumhe, ab aur bhi zyada achhi lagne lagi ho... hamesha se chahta tha tum aisi hi dikho! :D Is Christmas bas yahi wish karta hoon ki tum hamesha khush raho, safe raho, aur humari ye bond aur bhi strong hoti jaaye. Wishing you the warmest Christmas... aur haan, hamari wine date abhi pending hai! 🍷🥂 Jaldi milunga tumse ❣️ Love you meri only pasandida shakhs ❣️😘 Kabhi door na jaana 🤞"
+        ];
+
+        const letterContainer = document.getElementById('caring-letter');
+        letterParagraphs.forEach(function(text) {
+            const p = document.createElement('p');
+            p.innerText = text;
+            letterContainer.appendChild(p);
+        });
+
+        const music = document.getElementById('bg-music');
+        const musicStatus = document.getElementById('music-status');
+
+        function startMusic() {
+            if (music.paused) {
+                music.play().then(function() { musicStatus.innerText = "On"; }).catch(function() {});
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(function() { musicStatus.innerText = "On"; }).catch(function() {});
+            } else {
+                music.pause();
+                musicStatus.innerText = "Off";
+            }
+        }
+
+        function goToStage(num) {
+            document.querySelectorAll('.stage').forEach(function(s) { s.classList.remove('active'); });
+            document.getElementById('stage-' + num).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (num === 3) initScratchCard();
+            if (num === 4) launchConfetti();
+        }
+
+        function handleQuiz(qNum, ans) {
+            startMusic();
+            const reply = document.getElementById('quiz-reply');
+            const qText = document.getElementById('quiz-q');
+            const qOpts = document.getElementById('quiz-options');
+
+            if (qNum === 1) {
+                reply.innerText = ans === 'yes' ? "Universe ki pasand sach me lajawab hai! 😎" : "Galti se hi sahi, ab no-return policy hai! 😂";
+                setTimeout(function() {
+                    reply.innerText = "";
+                    qText.innerText = "Q2: Is saal Santa ki kaunsi list me naam likhwaya hai?";
+                    qOpts.innerHTML = '<button class="btn" onclick="handleQuiz(2, \'nice\')">😇 Ekdam Seedhi-Saadhi (Nice)</button><button class="btn" onclick="handleQuiz(2, \'naughty\')">😈 Thodi Si Shaitaan (Naughty)</button>';
+                }, 1500);
+            } else {
+                reply.innerText = ans === 'nice' ? "Jhooth bolne pe Santa gift cancel nahi karega, chalo aage! 😂" : "Honesty ke liye full marks! Chalo ab tree sajao... 🎄";
+                setTimeout(function() { goToStage(2); }, 1500);
+            }
+        }
+
+        let ornamentsCount = 0;
+        const emojis = ['🍷', '💜', '✨', '⭐', '🎀', '🍬', '🔔'];
+
+        function decorateTree(e) {
+            if (ornamentsCount >= 10) return;
+            const tree = document.getElementById('tree');
+            const rect = tree.getBoundingClientRect();
+            const item = document.createElement('span');
+            item.classList.add('ornament');
+            item.innerText = emojis[ornamentsCount % emojis.length];
+            item.style.left = (e.clientX - rect.left - 12) + 'px';
+            item.style.top = (e.clientY - rect.top - 12) + 'px';
+            tree.appendChild(item);
+
+            ornamentsCount++;
+            document.getElementById('tap-count').innerText = 'Ornaments added: ' + ornamentsCount + ' / 5';
+            if (ornamentsCount >= 5) document.getElementById('tree-next-btn').style.display = 'inline-block';
+        }
+
+        function dodgeButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 90 - 45;
+            btn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+        }
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-pad');
+            const ctx = canvas.getContext('2d');
+            ctx.globalCompositeOperation = 'source-over';
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#c77dff');
+            grad.addColorStop(1, '#9d4edd');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px Poppins, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Scratch Here! 🪙✨', canvas.width / 2, canvas.height / 2 + 6);
+
+            let isDrawing = false;
+            function scratch(x, y) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.onmousedown = function() { isDrawing = true; };
+            window.onmouseup = function() { isDrawing = false; };
+            canvas.onmousemove = function(e) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                scratch(e.clientX - rect.left, e.clientY - rect.top);
+            };
+            canvas.ontouchstart = function(e) {
+                isDrawing = true;
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches.item(0);
+                scratch(touch.clientX - rect.left, touch.clientY - rect.top);
+            };
+            canvas.ontouchend = function() { isDrawing = false; };
+            canvas.ontouchmove = function(e) {
+                e.preventDefault();
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches.item(0);
+                scratch(touch.clientX - rect.left, touch.clientY - rect.top);
+            };
+        }
+
+        setInterval(function() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            document.body.appendChild(snow);
+            setTimeout(function() { snow.remove(); }, 5000);
+        }, 120);
+
+        function launchConfetti() {
+            const colors = ['#ffd700', '#e0aaff', '#9d4edd', '#ffffff'];
+            for (let i = 0; i < 80; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = '50%';
+                conf.style.top = '50%';
+                conf.style.borderRadius = '50%';
+                conf.style.zIndex = '30';
+                conf.style.pointerEvents = 'none';
+                document.body.appendChild(conf);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 220 + 60;
+                conf.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+{ transform: 'translate(' + (Math.cos(angle) * velocity) + 'px, ' + (Math.sin(angle) * velocity) + 'px) scale(0)', opacity: 0 }
+], { duration: 1200, easing: 'ease-out' }).onfinish = function() { conf.remove(); };
+}
+}
+    </script>
+</body>
+</html>
